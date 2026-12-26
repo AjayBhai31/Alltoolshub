@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="AllToolsHub offers free online tools for images, text, calculations and more.">
+<title>AllToolsHub - Free Online Tools</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+}
+
+header {
+    background: #101c36;
+    color: white;
+    padding: 20px;
+}
+
+nav {
+    max-width: 1100px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #53a5ff;
+}
+
+nav button {
+    padding: 9px 15px;
+    border: 1px solid #64748b;
+    background: transparent;
+    color: white;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.hero {
+    background: linear-gradient(135deg,#101c36,#174d91);
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: #d6e5ff;
+    margin-bottom: 28px;
+}
+
+.search {
+    max-width: 550px;
+    margin: auto;
+}
+
+.search input {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    outline: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 0 18px;
+}
+
+h2 {
+    margin-bottom: 22px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 15px;
+    margin-bottom: 45px;
+}
+
+.category {
+    background: white;
+    padding: 23px 10px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.category:hover, .tool:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 7px 20px #00000012;
+}
+
+.category div {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 18px;
+}
+
+.tool {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000008;
+    transition: 0.2s;
+}
+
+.tool .icon {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.tool h3 {
+    margin-bottom: 9px;
+}
+
+.tool p {
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tool button {
+    margin-top: 17px;
+    background: #1769db;
+    color: white;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+footer {
+    background: #101c36;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 60px;
+}
+
+footer p {
+    margin: 8px;
+    color: #cbd5e1;
+}
+
+#toolArea {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+#toolArea input, #toolArea textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 12px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+#toolArea button {
+    padding: 11px 18px;
+    background: #1769db;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+#result {
+    margin-top: 15px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.dark {
+    background: #111827;
+    color: white;
+}
+
+.dark .container, .dark .tool,
+.dark .category, .dark #toolArea {
+    color: white;
+    background: #1e293b;
+}
+
+.dark .tool p {
+    color: #cbd5e1;
+}
+
+@media(max-width:600px) {
+    .hero h1 { font-size: 29px; }
+    .hero { padding: 55px 15px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+    <div class="logo">AllTools<span>Hub</span></div>
+    <button onclick="toggleTheme()">🌙 Theme</button>
+</nav>
+</header>
+
+<section class="hero">
+    <h1>All Your Tools, One Place.</h1>
+    <p>Free online tools to make your daily work easier.</p>
+
+    <div class="search">
+        <input type="text" id="search"
+        placeholder="Search your favourite tools..."
+        oninput="searchTools()">
+    </div>
+</section>
+
+<main class="container">
+
+<h2>Explore Categories</h2>
+
+<div class="categories">
+    <div class="category" onclick="filterTools('Image')">
+        <div>🖼️</div>Image Tools
+    </div>
+
+    <div class="category" onclick="filterTools('Text')">
+        <div>📝</div>Text Tools
+    </div>
+
+    <div class="category" onclick="filterTools('Calculator')">
+        <div>🧮</div>Calculators
+    </div>
+
+    <div class="category" onclick="filterTools('YouTube')">
+        <div>▶️</div>YouTube Tools
+    </div>
+
+    <div class="category" onclick="filterTools('Gaming')">
+        <div>🎮</div>Gaming Tools
+    </div>
+
+    <div class="category" onclick="filterTools('Developer')">
+        <div>💻</div>Developer Tools
+    </div>
+</div>
+
+<h2 id="popular">Popular Free Tools</h2>
+
+<div class="tools" id="tools">
+
+    <div class="tool" data-category="Text">
+        <div class="icon">📝</div>
+        <h3>Word Counter</h3>
+        <p>Count words and characters in your text.</p>
+        <button onclick="openTool('word')">Use Tool</button>
+    </div>
+
+    <div class="tool" data-category="Calculator">
+        <div class="icon">🧮</div>
+        <h3>Percentage Calculator</h3>
+        <p>Calculate percentages easily.</p>
+        <button onclick="openTool('percent')">Use Tool</button>
+    </div>
+
+    <div class="tool" data-category="Calculator">
+        <div class="icon">🎂</div>
+        <h3>Age Calculator</h3>
+        <p>Calculate your age from date of birth.</p>
+        <button onclick="openTool('age')">Use Tool</button>
+    </div>
+
+    <div class="tool" data-category="Text">
+        <div class="icon">🔠</div>
+        <h3>Text Case Converter</h3>
+        <p>Convert text into uppercase or lowercase.</p>
+        <button onclick="openTool('case')">Use Tool</button>
+    </div>
+
+    <div class="tool" data-category="Image">
+        <div class="icon">📷</div>
+        <h3>Image Compressor</h3>
+        <p>Compress images directly in your browser.</p>
+        <button onclick="openTool('image')">Use Tool</button>
+    </div>
+
+    <div class="tool" data-category="Gaming">
+        <div class="icon">🎮</div>
+        <h3>Gaming Name Generator</h3>
+        <p>Generate random gaming names.</p>
+        <button onclick="openTool('gaming')">Use Tool</button>
+    </div>
+
+</div>
+
+<section id="toolArea">
+    <h2 id="toolTitle">Tool</h2>
+    <div id="toolContent"></div>
+    <div id="result"></div>
+</section>
+
+</main>
+
+<footer>
+    <h2>AllToolsHub</h2>
+    <p>Free Online Tools for Everyone.</p>
+    <p>© 2026 AllToolsHub. All rights reserved.</p>
+</footer>
+
+<script>
+
+function toggleTheme() {
+    document.body.classList.toggle("dark");
+}
+
+function searchTools() {
+    let value = document.getElementById("search").value.toLowerCase();
+
+    document.querySelectorAll(".tool").forEach(tool => {
+        tool.style.display =
+        tool.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+}
+
+function filterTools(category) {
+    document.getElementById("search").value = "";
+
+    document.querySelectorAll(".tool").forEach(tool => {
+        tool.style.display =
+        tool.dataset.category === category ? "" : "none";
+    });
+
+    document.getElementById("popular").scrollIntoView();
+}
+
+function openTool(type) {
+    let area = document.getElementById("toolArea");
+    let content = document.getElementById("toolContent");
+    let result = document.getElementById("result");
+
+    area.style.display = "block";
+    result.innerHTML = "";
+
+    let html = "";
+    let title = "";
+
+    if(type === "word") {
+        title = "Word Counter";
+        html = `<textarea id="textInput" rows="6"
+        placeholder="Enter your text..."></textarea>
+        <button onclick="countWords()">Count Words</button>`;
+    }
+
+    if(type === "percent") {
+        title = "Percentage Calculator";
+        html = `Enter number:
+        <input type="number" id="num">
+        Enter percentage:
+        <input type="number" id="pct">
+        <button onclick="calculatePercent()">Calculate</button>`;
+    }
+
+    if(type === "age") {
+        title = "Age Calculator";
+        html = `Enter Date of Birth:
+        <input type="date" id="dob">
+        <button onclick="calculateAge()">Calculate Age</button>`;
+    }
+
+    if(type === "case") {
+        title = "Text Case Converter";
+        html = `<textarea id="caseText" rows="5"
+        placeholder="Enter your text..."></textarea>
+        <button onclick="convertCase('upper')">UPPERCASE</button>
+        <button onclick="convertCase('lower')">lowercase</button>
+        <button onclick="convertCase('title')">Title Case</button>`;
+    }
+
+    if(type === "image") {
+        title = "Image Compressor";
+        html = `Select Image:
+        <input type="file" id="imageFile" accept="image/*">
+        <button onclick="compressImage()">Compress Image</button>`;
+    }
+
+    if(type === "gaming") {
+        title = "Gaming Name Generator";
+        html = `<button onclick="generateName()">Generate Name</button>`;
+    }
+
+    document.getElementById("toolTitle").innerText = title;
+    content.innerHTML = html;
+
+    area.scrollIntoView({behavior:"smooth"});
+}
+
+function countWords() {
+    let text = document.getElementById("textInput").value;
+    let words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+    document.getElementById("result").innerText =
+    "Words: " + words + " | Characters: " + text.length;
+}
+
+function calculatePercent() {
+    let n = Number(document.getElementById("num").value);
+    let p = Number(document.getElementById("pct").value);
+
+    document.getElementById("result").innerText =
+    "Result: " + (n * p / 100);
+}
+
+function calculateAge() {
+    let dob = new Date(document.getElementById("dob").value);
+
+    if(!document.getElementById("dob").value) {
+        document.getElementById("result").innerText = "Please select a date.";
+        return;
+    }
+
+    let today = new Date();
+
+    if(dob > today) {
+        document.getElementById("result").innerText = "Invalid date.";
+        return;
+    }
+
+    let age = today.getFullYear() - dob.getFullYear();
+
+    if(today.getMonth() < dob.getMonth() ||
+    (today.getMonth() === dob.getMonth() &&
+    today.getDate() < dob.getDate())) {
+        age--;
+    }
+
+    document.getElementById("result").innerText =
+    "Your age is " + age + " years.";
+}
+
+function convertCase(type) {
+    let text = document.getElementById("caseText").value;
+
+    if(type === "upper") text = text.toUpperCase();
+    if(type === "lower") text = text.toLowerCase();
+
+    if(type === "title") {
+        text = text.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    }
+
+    document.getElementById("result").innerHTML =
+    `<textarea id="convertedText" rows="5"></textarea>
+    <button onclick="copyText()">Copy Text</button>`;
+
+    document.getElementById("convertedText").value = text;
+}
+
+function copyText() {
+    let box = document.getElementById("convertedText");
+    box.select();
+    document.execCommand("copy");
+    document.getElementById("result").innerHTML += "<p>Copied!</p>";
+}
+
+function generateName() {
+    let a = ["Shadow","Dark","Royal","Legend","Ghost","King","Alpha"];
+    let b = ["Hunter","Warrior","Killer","Storm","Dragon","Ninja","Pro"];
+
+    let name = a[Math.floor(Math.random()*a.length)] +
+    b[Math.floor(Math.random()*b.length)] +
+    Math.floor(Math.random()*99);
+
+    document.getElementById("result").innerText = name;
+}
+
+function compressImage() {
+    let file = document.getElementById("imageFile").files[0];
+
+    if(!file || !file.type.startsWith("image/")) {
+        document.getElementById("result").innerText = "Please select an image.";
+        return;
+    }
+
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+        let img = new Image();
+
+        img.onload = function() {
+            let canvas = document.createElement("canvas");
+            canvas.width = img.width;
+            canvas.height = img.height;
+
+            let ctx = canvas.getContext("2d");
+            ctx.drawImage(img,0,0);
+
+            canvas.toBlob(function(blob) {
+                let url = URL.createObjectURL(blob);
+                let link = document.createElement("a");
+
+                link.href = url;
+                link.download = "compressed-image.jpg";
+                link.innerText = "Download Compressed Image";
+                link.style.display = "block";
+
+                document.getElementById("result").innerHTML =
+                "Original size: " + Math.round(file.size/1024) +
+                " KB<br>Compressed size: " +
+                Math.round(blob.size/1024) + " KB<br>";
+
+                document.getElementById("result").appendChild(link);
+            },"image/jpeg",0.6);
+        };
+
+        img.src = e.target.result;
+    };
+
+    reader.readAsDataURL(file);
+}
+
+</script>
+
+</body>
+</html>
