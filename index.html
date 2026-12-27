@@ -1,434 +1,660 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="AllToolsHub offers free online tools for images, text, calculations and more.">
-<title>AllToolsHub - Free Online Tools</title><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/pdf-lib/1.17.1/pdf-lib.min.js"></script><style>
+<title>AllToolsHub - Everything You Need</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://unpkg.com/pdf-lib/dist/pdf-lib.min.js"></script>
+
+<style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f5f7fb;color:#172033}
-header{background:#101c36;color:white;padding:20px}
-nav{max-width:1100px;margin:auto;display:flex;justify-content:space-between;align-items:center}
+body{
+    font-family:Arial,sans-serif;
+    background:#f4f7fb;
+    color:#172033;
+    transition:.3s;
+}
+body.dark{background:#101827;color:#fff}
+header{
+    background:#14213d;
+    color:white;
+    padding:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:15px;
+}
 .logo{font-size:25px;font-weight:bold}
-.logo span{color:#53a5ff}
-nav button{padding:9px 15px;border:1px solid #64748b;background:transparent;color:white;border-radius:7px;cursor:pointer}
-.hero{background:linear-gradient(135deg,#101c36,#174d91);color:white;text-align:center;padding:75px 20px}
-.hero h1{font-size:38px;margin-bottom:15px}
-.hero p{color:#d6e5ff;margin-bottom:28px}
-.search{max-width:550px;margin:auto}
-.search input{width:100%;padding:16px;border:none;border-radius:10px;font-size:16px;outline:none}
-.container{max-width:1100px;margin:40px auto;padding:0 18px}
-h2{margin-bottom:22px}
-.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:15px;margin-bottom:45px}
-.category{background:white;padding:23px 10px;text-align:center;border-radius:12px;box-shadow:0 3px 12px #00000008;cursor:pointer;font-weight:bold;transition:.2s}
-.category:hover,.tool:hover{transform:translateY(-4px);box-shadow:0 7px 20px #00000012}
-.category div{font-size:28px;margin-bottom:10px}
-.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
-.tool{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 12px #00000008;transition:.2s}
-.tool .icon{font-size:30px;margin-bottom:12px}
-.tool h3{margin-bottom:9px}
-.tool p{color:#64748b;font-size:14px;line-height:1.5}
-.tool button{margin-top:17px;background:#1769db;color:white;padding:10px 16px;border:none;border-radius:7px;cursor:pointer}
-footer{background:#101c36;color:white;text-align:center;padding:30px 15px;margin-top:60px}
-footer p{margin:8px;color:#cbd5e1}
-#toolArea{display:none;background:white;padding:25px;border-radius:12px;margin-top:25px}
-#toolArea input,#toolArea textarea,#toolArea select{width:100%;padding:12px;margin:12px 0;border:1px solid #ccc;border-radius:7px;font-size:15px}
-#toolArea button{padding:11px 18px;background:#1769db;color:white;border:none;border-radius:7px;cursor:pointer;margin:5px}
-#result{margin-top:15px;font-weight:bold;overflow-wrap:anywhere;line-height:1.7}
-#result a{display:inline-block;margin:10px 0;color:#1769db}
-#qrOutput{margin-top:20px}
-#qrOutput img{max-width:100%;height:auto}
-.tool button:hover,#toolArea button:hover{background:#0e50ad}
-.dark{background:#111827;color:white}
-.dark .container,.dark .tool,.dark .category,.dark #toolArea{color:white;background:#1e293b}
+header button{
+    padding:10px 15px;
+    border:0;
+    border-radius:8px;
+    cursor:pointer;
+}
+.hero{
+    text-align:center;
+    padding:55px 15px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+}
+.hero h1{font-size:36px;margin-bottom:12px}
+.hero p{margin-bottom:22px}
+.search{
+    width:min(90%,500px);
+    padding:15px;
+    border:0;
+    border-radius:10px;
+    font-size:16px;
+}
+.container{max-width:1100px;margin:auto;padding:30px 15px}
+.categories{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    margin-bottom:25px;
+}
+.categories button{
+    padding:10px 16px;
+    border:0;
+    border-radius:20px;
+    background:#e0e7ff;
+    color:#1d4ed8;
+    cursor:pointer;
+}
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+.tool{
+    background:white;
+    padding:22px;
+    border-radius:13px;
+    box-shadow:0 3px 12px #00000012;
+    transition:.2s;
+}
+.dark .tool{background:#1e293b;color:white}
+.tool:hover{transform:translateY(-4px)}
+.tool h3{margin-bottom:10px}
+.tool p{color:#64748b;min-height:40px;margin-bottom:15px}
 .dark .tool p{color:#cbd5e1}
-.dark #toolArea input,.dark #toolArea textarea,.dark #toolArea select{background:#334155;color:white;border-color:#64748b}
-@media(max-width:600px){.hero h1{font-size:29px}.hero{padding:55px 15px}}
-</style></head><body>
+.tool button,.action{
+    background:#2563eb;
+    color:white;
+    border:0;
+    border-radius:7px;
+    padding:11px 16px;
+    cursor:pointer;
+}
+#toolArea{
+    display:none;
+    margin-top:30px;
+    background:white;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 3px 12px #00000015;
+}
+.dark #toolArea{background:#1e293b}
+#toolArea input,#toolArea textarea,#toolArea select{
+    display:block;
+    width:100%;
+    padding:12px;
+    margin:12px 0;
+    border:1px solid #cbd5e1;
+    border-radius:7px;
+    font-size:15px;
+}
+#toolArea textarea{min-height:100px}
+#toolArea label{display:block;margin:12px 0}
+#result{margin-top:15px;overflow-wrap:anywhere}
+#result textarea{width:100%}
+.close{
+    float:right;
+    background:#dc2626;
+    color:white;
+    border:0;
+    padding:8px 12px;
+    border-radius:6px;
+}
+footer{text-align:center;padding:30px;color:#64748b}
+@media(max-width:500px){
+    .hero h1{font-size:28px}
+    header{justify-content:center}
+}
+</style>
+</head>
+
+<body>
+
 <header>
-<nav>
-<div class="logo">AllTools<span>Hub</span></div>
-<button onclick="toggleTheme()">🌙 Theme</button>
-</nav>
-</header><section class="hero">
-<h1>All Your Tools, One Place.</h1>
-<p>Free online tools to make your daily work easier.</p>
-<div class="search">
-<input type="text" id="search" placeholder="Search your favourite tools..." oninput="searchTools()">
-</div>
-</section><main class="container">
-<h2>Explore Categories</h2><div class="categories">
-<div class="category" onclick="filterTools('Image')"><div>🖼️</div>Image Tools</div>
-<div class="category" onclick="filterTools('Text')"><div>📝</div>Text Tools</div>
-<div class="category" onclick="filterTools('Calculator')"><div>🧮</div>Calculators</div>
-<div class="category" onclick="filterTools('YouTube')"><div>▶️</div>YouTube Tools</div>
-<div class="category" onclick="filterTools('Gaming')"><div>🎮</div>Gaming Tools</div>
-<div class="category" onclick="filterTools('Developer')"><div>💻</div>Developer Tools</div>
-<div class="category" onclick="filterTools('PDF')"><div>📄</div>PDF Tools</div>
-</div><h2 id="popular">Popular Free Tools</h2><div class="tools" id="tools"><div class="tool" data-category="Text">
-<div class="icon">📝</div><h3>Word Counter</h3>
-<p>Count words and characters in your text.</p>
-<button onclick="openTool('word')">Use Tool</button>
-</div><div class="tool" data-category="Calculator">
-<div class="icon">🧮</div><h3>Percentage Calculator</h3>
-<p>Calculate percentages easily.</p>
-<button onclick="openTool('percent')">Use Tool</button>
-</div><div class="tool" data-category="Calculator">
-<div class="icon">🎂</div><h3>Age Calculator</h3>
-<p>Calculate your age from date of birth.</p>
-<button onclick="openTool('age')">Use Tool</button>
-</div><div class="tool" data-category="Text">
-<div class="icon">🔠</div><h3>Text Case Converter</h3>
-<p>Convert text into uppercase or lowercase.</p>
-<button onclick="openTool('case')">Use Tool</button>
-</div><div class="tool" data-category="Image">
-<div class="icon">📷</div><h3>Image Compressor</h3>
-<p>Compress images directly in your browser.</p>
-<button onclick="openTool('image')">Use Tool</button>
-</div><div class="tool" data-category="Gaming">
-<div class="icon">🎮</div><h3>Gaming Name Generator</h3>
-<p>Generate random gaming names.</p>
-<button onclick="openTool('gaming')">Use Tool</button>
-</div><div class="tool" data-category="Developer">
-<div class="icon">🔳</div><h3>QR Code Generator</h3>
-<p>Create QR codes from text or links.</p>
-<button onclick="openTool('qr')">Use Tool</button>
-</div><div class="tool" data-category="Developer">
-<div class="icon">🔐</div><h3>Password Generator</h3>
-<p>Generate random secure passwords.</p>
-<button onclick="openTool('password')">Use Tool</button>
-</div><div class="tool" data-category="Calculator">
-<div class="icon">📏</div><h3>Unit Converter</h3>
-<p>Convert length, weight and temperature.</p>
-<button onclick="openTool('unit')">Use Tool</button>
-</div><div class="tool" data-category="PDF">
-<div class="icon">📄</div><h3>PDF Merger</h3>
-<p>Combine multiple PDF files into one.</p>
-<button onclick="openTool('pdf')">Use Tool</button>
-</div><div class="tool" data-category="Image">
-<div class="icon">🖼️</div><h3>Image Resizer</h3>
-<p>Resize images to your desired dimensions.</p>
-<button onclick="openTool('resize')">Use Tool</button>
-</div></div><section id="toolArea">
-<h2 id="toolTitle">Tool</h2>
-<div id="toolContent"></div>
-<div id="result"></div>
+    <div class="logo">🛠️ AllToolsHub</div>
+    <button onclick="toggleTheme()">🌙 Theme</button>
+</header>
+
+<section class="hero">
+    <h1>Everything You Need, All in One Place</h1>
+    <p>Free online tools for your daily work.</p>
+    <input class="search" id="searchInput"
+    type="text" placeholder="Search tools..."
+    oninput="searchTools()">
 </section>
-</main><footer>
-<h2>AllToolsHub</h2>
-<p>Free Online Tools for Everyone.</p>
-<p>© 2026 AllToolsHub. All rights reserved.</p>
-</footer><script>
+
+<main class="container">
+
+    <div class="categories">
+        <button onclick="filterTools('all')">All</button>
+        <button onclick="filterTools('text')">Text</button>
+        <button onclick="filterTools('calculator')">Calculator</button>
+        <button onclick="filterTools('image')">Image</button>
+        <button onclick="filterTools('youtube')">YouTube</button>
+        <button onclick="filterTools('gaming')">Gaming</button>
+        <button onclick="filterTools('developer')">Developer</button>
+        <button onclick="filterTools('pdf')">PDF</button>
+    </div>
+
+    <div class="grid" id="toolGrid">
+
+        <div class="tool" data-category="text">
+            <h3>📝 Word Counter</h3>
+            <p>Count words and characters.</p>
+            <button onclick="openTool('words')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="calculator">
+            <h3>📊 Percentage Calculator</h3>
+            <p>Calculate percentages easily.</p>
+            <button onclick="openTool('percent')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="calculator">
+            <h3>🎂 Age Calculator</h3>
+            <p>Calculate your age.</p>
+            <button onclick="openTool('age')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="text">
+            <h3>🔠 Text Case Converter</h3>
+            <p>Convert uppercase and lowercase text.</p>
+            <button onclick="openTool('case')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="image">
+            <h3>🖼️ Image Compressor</h3>
+            <p>Reduce image file size.</p>
+            <button onclick="openTool('compress')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="gaming">
+            <h3>🎮 Gaming Name Generator</h3>
+            <p>Generate gaming names.</p>
+            <button onclick="openTool('gaming')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="developer">
+            <h3>📱 QR Code Generator</h3>
+            <p>Create QR codes from text or links.</p>
+            <button onclick="openTool('qr')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="developer">
+            <h3>🔐 Password Generator</h3>
+            <p>Generate secure random passwords.</p>
+            <button onclick="openTool('password')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="calculator">
+            <h3>📏 Unit Converter</h3>
+            <p>Convert length, weight and temperature.</p>
+            <button onclick="openTool('unit')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="pdf">
+            <h3>📄 PDF Merger</h3>
+            <p>Combine multiple PDF files.</p>
+            <button onclick="openTool('pdf')">Use Tool</button>
+        </div>
+
+        <div class="tool" data-category="image">
+            <h3>📐 Image Resizer</h3>
+            <p>Resize images to your chosen dimensions.</p>
+            <button onclick="openTool('resize')">Use Tool</button>
+        </div>
+
+    </div>
+
+    <section id="toolArea">
+        <button class="close" onclick="closeTool()">Close ✕</button>
+        <h2 id="toolTitle">Tool</h2>
+        <div id="toolContent"></div>
+        <div id="result"></div>
+    </section>
+
+</main>
+
+<footer>
+    © 2026 AllToolsHub. All Rights Reserved.
+</footer>
+
+<script>
+
 function toggleTheme(){
-document.body.classList.toggle("dark");
+    document.body.classList.toggle("dark");
 }
 
 function searchTools(){
-let value=document.getElementById("search").value.toLowerCase();
-document.querySelectorAll(".tool").forEach(tool=>{
-tool.style.display=tool.innerText.toLowerCase().includes(value)?"":"none";
-});
+    const query=document.getElementById("searchInput").value.toLowerCase();
+    document.querySelectorAll(".tool").forEach(tool=>{
+        tool.style.display=tool.innerText.toLowerCase().includes(query)?"block":"none";
+    });
 }
 
 function filterTools(category){
-document.getElementById("search").value="";
-document.querySelectorAll(".tool").forEach(tool=>{
-tool.style.display=tool.dataset.category===category?"":"none";
-});
-document.getElementById("popular").scrollIntoView({behavior:"smooth"});
+    document.querySelectorAll(".tool").forEach(tool=>{
+        tool.style.display=(category==="all" || tool.dataset.category===category)?"block":"none";
+    });
+}
+
+function closeTool(){
+    document.getElementById("toolArea").style.display="none";
 }
 
 function openTool(type){
-let area=document.getElementById("toolArea");
-let content=document.getElementById("toolContent");
-let result=document.getElementById("result");
-area.style.display="block";
-result.innerHTML="";
-let html="",title="";
 
-if(type==="word"){
-title="Word Counter";
-html=`<textarea id="textInput" rows="6" placeholder="Enter your text..."></textarea><button onclick="countWords()">Count Words</button>`;
-}
+    const area=document.getElementById("toolArea");
+    const title=document.getElementById("toolTitle");
+    const content=document.getElementById("toolContent");
+    const result=document.getElementById("result");
 
-if(type==="percent"){
-title="Percentage Calculator";
-html="Enter number:<input type="number" id="num"> Enter percentage:<input type="number" id="pct"> <button onclick="calculatePercent()">Calculate</button>";
-}
+    result.innerHTML="";
+    area.style.display="block";
 
-if(type==="age"){
-title="Age Calculator";
-html="Enter Date of Birth:<input type="date" id="dob"> <button onclick="calculateAge()">Calculate Age</button>";
-}
+    const tools={
 
-if(type==="case"){
-title="Text Case Converter";
-html="<textarea id="caseText" rows="5" placeholder="Enter your text..."></textarea> <button onclick="convertCase('upper')">UPPERCASE</button> <button onclick="convertCase('lower')">lowercase</button> <button onclick="convertCase('title')">Title Case</button>";
-}
+        words:{
+            title:"Word Counter",
+            html:`<textarea id="wordText" placeholder="Type or paste your text here..." oninput="countWords()"></textarea>
+            <p id="wordResult">Words: 0 | Characters: 0</p>`
+        },
 
-if(type==="image"){
-title="Image Compressor";
-html="Select Image:<input type="file" id="imageFile" accept="image/*"> <button onclick="compressImage()">Compress Image</button>";
-}
+        percent:{
+            title:"Percentage Calculator",
+            html:`<input type="number" id="percentNumber" placeholder="Enter number">
+            <input type="number" id="percentValue" placeholder="Enter percentage">
+            <button class="action" onclick="calculatePercent()">Calculate</button>`
+        },
 
-if(type==="gaming"){
-title="Gaming Name Generator";
-html="<button onclick="generateName()">Generate Name</button>";
-}
+        age:{
+            title:"Age Calculator",
+            html:`<label>Date of Birth</label>
+            <input type="date" id="birthDate">
+            <button class="action" onclick="calculateAge()">Calculate Age</button>`
+        },
 
-if(type==="qr"){
-title="QR Code Generator";
-html=`Enter text or website link:
-<input type="text" id="qrText" placeholder="https://example.com">
-<button onclick="generateQR()">Generate QR Code</button>
+        case:{
+            title:"Text Case Converter",
+            html:`<textarea id="caseText" placeholder="Enter your text"></textarea>
+            <button class="action" onclick="convertCase('upper')">UPPERCASE</button>
+            <button class="action" onclick="convertCase('lower')">lowercase</button>
+            <button class="action" onclick="convertCase('title')">Title Case</button>`
+        },
 
-<div id="qrOutput"></div>`;
-}if(type==="password"){
-title="Password Generator";
-html="Password length: <input type="number" id="passLength" value="16" min="8" max="64"> <label><input type="checkbox" id="passNumbers" checked style="width:auto"> Include numbers</label> <label><input type="checkbox" id="passSymbols" checked style="width:auto"> Include symbols</label> <button onclick="generatePassword()">Generate Password</button>";
-}
+        compress:{
+            title:"Image Compressor",
+            html:`<input type="file" id="compressFile" accept="image/*">
+            <button class="action" onclick="compressImage()">Compress Image</button>`
+        },
 
-if(type==="unit"){
-title="Unit Converter";
-html=`Select conversion:
-<select id="unitType" onchange="updateUnitOptions()">
+        gaming:{
+            title:"Gaming Name Generator",
+            html:`<button class="action" onclick="generateName()">Generate Gaming Name</button>`
+        },
 
-<option value="length">Length</option>
-<option value="weight">Weight</option>
-<option value="temperature">Temperature</option>
-</select>
-<input type="number" id="unitValue" placeholder="Enter value">
-<select id="unitFrom"></select>
-<select id="unitTo"></select>
-<button onclick="convertUnit()">Convert</button>`;
-}if(type==="pdf"){
-title="PDF Merger";
-html=`Select two or more PDF files:
-<input type="file" id="pdfFiles" accept="application/pdf" multiple>
-<button onclick="mergePDFs()">Merge PDFs</button>
+        qr:{
+            title:"QR Code Generator",
+            html:`<input id="qrText" placeholder="Enter text or website URL">
+            <button class="action" onclick="generateQR()">Generate QR Code</button>
+            <div id="qrOutput" style="margin-top:20px"></div>`
+        },
 
-<p>Select at least two PDF files. Files are processed in your browser.</p>`;
-}if(type==="resize"){
-title="Image Resizer";
-html="Select image: <input type="file" id="resizeFile" accept="image/*"> Width (pixels):<input type="number" id="resizeWidth" placeholder="Width"> Height (pixels):<input type="number" id="resizeHeight" placeholder="Height"> <button onclick="resizeImage()">Resize Image</button>";
-}
+        password:{
+            title:"Password Generator",
+            html:`<label>Password Length (8-64)</label>
+            <input type="number" id="passLength" value="16" min="8" max="64">
+            <label><input type="checkbox" id="passNumbers" checked> Include Numbers</label>
+            <label><input type="checkbox" id="passSymbols" checked> Include Symbols</label>
+            <button class="action" onclick="generatePassword()">Generate Password</button>`
+        },
 
-document.getElementById("toolTitle").innerText=title;
-content.innerHTML=html;
-area.scrollIntoView({behavior:"smooth"});
-if(type==="unit")updateUnitOptions();
+        unit:{
+            title:"Unit Converter",
+            html:`<input type="number" id="unitValue" placeholder="Enter value">
+            <select id="unitType" onchange="updateUnitOptions()">
+                <option value="length">Length</option>
+                <option value="weight">Weight</option>
+                <option value="temperature">Temperature</option>
+            </select>
+            <select id="unitFrom"></select>
+            <select id="unitTo"></select>
+            <button class="action" onclick="convertUnit()">Convert</button>`
+        },
+
+        pdf:{
+            title:"PDF Merger",
+            html:`<p>Select two or more PDF files.</p>
+            <input type="file" id="pdfFiles" accept="application/pdf" multiple>
+            <button class="action" onclick="mergePDFs()">Merge PDFs</button>`
+        },
+
+        resize:{
+            title:"Image Resizer",
+            html:`<input type="file" id="resizeFile" accept="image/*">
+            <input type="number" id="resizeWidth" placeholder="New width (pixels)">
+            <input type="number" id="resizeHeight" placeholder="New height (pixels)">
+            <button class="action" onclick="resizeImage()">Resize Image</button>`
+        }
+
+    };
+
+    title.textContent=tools[type].title;
+    content.innerHTML=tools[type].html;
+
+    if(type==="unit") updateUnitOptions();
+
+    area.scrollIntoView({behavior:"smooth"});
 }
 
 function countWords(){
-let text=document.getElementById("textInput").value;
-let words=text.trim()?text.trim().split(/\s+/).length:0;
-document.getElementById("result").innerText="Words: "+words+" | Characters: "+text.length;
+    const text=document.getElementById("wordText").value.trim();
+    const words=text?text.split(/\s+/).length:0;
+    document.getElementById("wordResult").textContent=
+    "Words: "+words+" | Characters: "+document.getElementById("wordText").value.length;
 }
 
 function calculatePercent(){
-let n=Number(document.getElementById("num").value);
-let p=Number(document.getElementById("pct").value);
-if(document.getElementById("num").value===""||document.getElementById("pct").value===""){
-document.getElementById("result").innerText="Please enter both values.";return;
-}
-document.getElementById("result").innerText="Result: "+(n*p/100);
+    const n=Number(document.getElementById("percentNumber").value);
+    const p=Number(document.getElementById("percentValue").value);
+
+    if(!Number.isFinite(n)||!Number.isFinite(p)){
+        alert("Please enter valid numbers.");
+        return;
+    }
+
+    document.getElementById("result").textContent=
+    p+"% of "+n+" = "+(n*p/100);
 }
 
 function calculateAge(){
-let value=document.getElementById("dob").value;
-if(!value){document.getElementById("result").innerText="Please select a date.";return;}
-let dob=new Date(value+"T00:00:00");
-let today=new Date();
-if(dob>today){document.getElementById("result").innerText="Invalid date.";return;}
-let age=today.getFullYear()-dob.getFullYear();
-if(today.getMonth()<dob.getMonth()||(today.getMonth()===dob.getMonth()&&today.getDate()<dob.getDate()))age--;
-document.getElementById("result").innerText="Your age is "+age+" years.";
+    const input=document.getElementById("birthDate").value;
+    if(!input){alert("Please select your date of birth.");return;}
+
+    const birth=new Date(input+"T00:00:00");
+    const today=new Date();
+
+    if(birth>today){alert("Date cannot be in the future.");return;}
+
+    let age=today.getFullYear()-birth.getFullYear();
+
+    const month=today.getMonth()-birth.getMonth();
+    if(month<0 || (month===0 && today.getDate()<birth.getDate())) age--;
+
+    document.getElementById("result").textContent="Your age is "+age+" years.";
 }
 
 function convertCase(type){
-let text=document.getElementById("caseText").value;
-if(type==="upper")text=text.toUpperCase();
-if(type==="lower")text=text.toLowerCase();
-if(type==="title")text=text.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
-document.getElementById("result").innerHTML="<textarea id="convertedText" rows="5"></textarea><button onclick="copyText()">Copy Text</button>";
-document.getElementById("convertedText").value=text;
+    const text=document.getElementById("caseText").value;
+    let output="";
+
+    if(type==="upper") output=text.toUpperCase();
+    if(type==="lower") output=text.toLowerCase();
+
+    if(type==="title"){
+        output=text.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
+    }
+
+    document.getElementById("result").innerHTML=
+    `<textarea id="convertedText" rows="5"></textarea>
+    <button class="action" onclick="copyConvertedText()">Copy Text</button>`;
+
+    document.getElementById("convertedText").value=output;
 }
 
-function copyText(){
-let box=document.getElementById("convertedText");
-box.select();
-if(navigator.clipboard&&window.isSecureContext){
-navigator.clipboard.writeText(box.value).then(()=>{document.getElementById("result").insertAdjacentHTML("beforeend","<p>Copied!</p>");});
-}else{
-document.execCommand("copy");
-document.getElementById("result").insertAdjacentHTML("beforeend","<p>Copied!</p>");
+function copyConvertedText(){
+    copyToClipboard(document.getElementById("convertedText").value);
 }
+
+async function copyToClipboard(text){
+    try{
+        await navigator.clipboard.writeText(text);
+        alert("Copied!");
+    }catch(e){
+        const area=document.createElement("textarea");
+        area.value=text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+        alert("Copied!");
+    }
 }
 
 function generateName(){
-let a=["Shadow","Dark","Royal","Legend","Ghost","King","Alpha"];
-let b=["Hunter","Warrior","Storm","Dragon","Ninja","Pro"];
-let name=a[Math.floor(Math.random()*a.length)]+b[Math.floor(Math.random()*b.length)]+Math.floor(Math.random()*99);
-document.getElementById("result").innerText=name;
+    const first=["Shadow","Dark","Fire","Crazy","Ghost","Royal","Silent","Alpha","Legend","Storm"];
+    const second=["King","Warrior","Hunter","Ninja","Dragon","Player","Master","Knight","Rider","Wolf"];
+
+    const name=first[Math.floor(Math.random()*first.length)]+
+    second[Math.floor(Math.random()*second.length)]+
+    Math.floor(Math.random()*999);
+
+    document.getElementById("result").textContent=name;
 }
 
 function compressImage(){
-let file=document.getElementById("imageFile").files[0];
-if(!file||!file.type.startsWith("image/")){
-document.getElementById("result").innerText="Please select an image.";return;
-}
-let reader=new FileReader();
-reader.onload=e=>{
-let img=new Image();
-img.onload=()=>{
-let canvas=document.createElement("canvas");
-canvas.width=img.width;canvas.height=img.height;
-canvas.getContext("2d").drawImage(img,0,0);
-canvas.toBlob(blob=>{
-if(!blob){document.getElementById("result").innerText="Compression failed.";return;}
-let url=URL.createObjectURL(blob);
-document.getElementById("result").innerHTML="Original size: "+Math.round(file.size/1024)+" KB<br>Compressed size: "+Math.round(blob.size/1024)+" KB<br><a id='downloadImage' download='compressed-image.jpg'>Download Compressed Image</a>";
-document.getElementById("downloadImage").href=url;
-},"image/jpeg",0.6);
-};
-img.onerror=()=>document.getElementById("result").innerText="Could not read this image.";
-img.src=e.target.result;
-};
-reader.readAsDataURL(file);
+    const file=document.getElementById("compressFile").files[0];
+    if(!file){alert("Please select an image.");return;}
+
+    const reader=new FileReader();
+
+    reader.onload=e=>{
+        const img=new Image();
+
+        img.onload=()=>{
+            const canvas=document.createElement("canvas");
+            canvas.width=img.width;
+            canvas.height=img.height;
+
+            canvas.getContext("2d").drawImage(img,0,0);
+
+            canvas.toBlob(blob=>{
+                if(!blob){alert("Compression failed.");return;}
+                showDownload(blob,"compressed-image.jpg");
+            },"image/jpeg",0.6);
+        };
+
+        img.src=e.target.result;
+    };
+
+    reader.readAsDataURL(file);
 }
 
 function generateQR(){
-let text=document.getElementById("qrText").value.trim();
-let output=document.getElementById("qrOutput");
-output.innerHTML="";
-if(!text){document.getElementById("result").innerText="Please enter text or a link.";return;}
-if(typeof QRCode==="undefined"){document.getElementById("result").innerText="QR library could not load. Check your internet connection.";return;}
-new QRCode(output,{text:text,width:220,height:220,correctLevel:QRCode.CorrectLevel.H});
-document.getElementById("result").innerText="Your QR code is ready.";
+    const text=document.getElementById("qrText").value.trim();
+    const output=document.getElementById("qrOutput");
+
+    if(!text){alert("Please enter text or a URL.");return;}
+    if(typeof QRCode==="undefined"){alert("QR library could not load. Check your internet connection.");return;}
+
+    output.innerHTML="";
+
+    new QRCode(output,{
+        text:text,
+        width:200,
+        height:200
+    });
 }
 
 function generatePassword(){
-let length=Number(document.getElementById("passLength").value);
-let numbers=document.getElementById("passNumbers").checked;
-let symbols=document.getElementById("passSymbols").checked;
-if(!Number.isInteger(length)||length<8||length>64){
-document.getElementById("result").innerText="Choose a length between 8 and 64.";return;
-}
-let chars="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-if(numbers)chars+="0123456789";
-if(symbols)chars+="!@#$%^&*()-_=+";
-let password="";
-let random=new Uint32Array(length);
-crypto.getRandomValues(random);
-for(let i=0;i<length;i++)password+=chars[random[i]%chars.length];
-document.getElementById("result").innerHTML="<p id="generatedPassword" style="word-break:break-all"></p><button onclick="copyPassword()">Copy Password</button>";
-document.getElementById("generatedPassword").textContent=password;
+    const length=Number(document.getElementById("passLength").value);
+    const numbers=document.getElementById("passNumbers").checked;
+    const symbols=document.getElementById("passSymbols").checked;
+
+    if(!Number.isInteger(length)||length<8||length>64){
+        alert("Password length must be between 8 and 64.");
+        return;
+    }
+
+    let chars="abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    if(numbers) chars+="0123456789";
+    if(symbols) chars+="!@#$%^&*()-_=+";
+
+    const random=new Uint32Array(length);
+    crypto.getRandomValues(random);
+
+    let password="";
+    for(let i=0;i<length;i++){
+        password+=chars[random[i]%chars.length];
+    }
+
+    document.getElementById("result").innerHTML=
+    `<textarea id="generatedPassword" rows="2" readonly></textarea>
+    <button class="action" onclick="copyGeneratedPassword()">Copy Password</button>`;
+
+    document.getElementById("generatedPassword").value=password;
 }
 
-function copyPassword(){
-let text=document.getElementById("generatedPassword").textContent;
-if(navigator.clipboard&&window.isSecureContext){
-navigator.clipboard.writeText(text).then(()=>document.getElementById("result").insertAdjacentHTML("beforeend","<p>Copied!</p>"));
-}else{
-document.getElementById("result").innerText="Clipboard is unavailable in this browser.";
-}
+function copyGeneratedPassword(){
+    copyToClipboard(document.getElementById("generatedPassword").value);
 }
 
 const unitOptions={
-length:[["Meters","m"],["Kilometers","km"],["Centimeters","cm"],["Millimeters","mm"],["Miles","mi"],["Feet","ft"],["Inches","in"]],
-weight:[["Kilograms","kg"],["Grams","g"],["Milligrams","mg"],["Pounds","lb"],["Ounces","oz"]],
-temperature:[["Celsius","C"],["Fahrenheit","F"],["Kelvin","K"]]
+    length:["Meter","Kilometer","Centimeter","Mile","Foot"],
+    weight:["Kilogram","Gram","Pound"],
+    temperature:["Celsius","Fahrenheit","Kelvin"]
 };
 
 function updateUnitOptions(){
-let type=document.getElementById("unitType").value;
-let from=document.getElementById("unitFrom");
-let to=document.getElementById("unitTo");
-from.innerHTML="";to.innerHTML="";
-unitOptions[type].forEach(item=>{
-from.add(new Option(item[0],item[1]));
-to.add(new Option(item[0],item[1]));
-});
-if(to.options.length>1)to.selectedIndex=1;
+    const type=document.getElementById("unitType").value;
+    const from=document.getElementById("unitFrom");
+    const to=document.getElementById("unitTo");
+
+    from.innerHTML="";
+    to.innerHTML="";
+
+    unitOptions[type].forEach(unit=>{
+        from.add(new Option(unit,unit));
+        to.add(new Option(unit,unit));
+    });
+
+    if(type==="length") to.value="Kilometer";
+    if(type==="weight") to.value="Gram";
+    if(type==="temperature") to.value="Fahrenheit";
 }
 
 function convertUnit(){
-let type=document.getElementById("unitType").value;
-let value=Number(document.getElementById("unitValue").value);
-let from=document.getElementById("unitFrom").value;
-let to=document.getElementById("unitTo").value;
-if(document.getElementById("unitValue").value===""){
-document.getElementById("result").innerText="Please enter a value.";return;
-}
-let result;
-if(type==="temperature"){
-let c=value;
-if(from==="F")c=(value-32)5/9;
-if(from==="K")c=value-273.15;
-result=c;
-if(to==="F")result=c9/5+32;
-if(to==="K")result=c+273.15;
-}else{
-const factors={
-m:1,km:1000,cm:.01,mm:.001,mi:1609.344,ft:.3048,in:.0254,
-kg:1,g:.001,mg:.000001,lb:.45359237,oz:.028349523125
-};
-result=value*factors[from]/factors[to];
-}
-document.getElementById("result").innerText="Result: "+Number(result.toPrecision(10))+" "+to;
+    const value=Number(document.getElementById("unitValue").value);
+    const type=document.getElementById("unitType").value;
+    const from=document.getElementById("unitFrom").value;
+    const to=document.getElementById("unitTo").value;
+
+    if(document.getElementById("unitValue").value===""||!Number.isFinite(value)){
+        alert("Please enter a valid number.");
+        return;
+    }
+
+    let result;
+
+    if(type==="length"){
+        const factors={
+            Meter:1,
+            Kilometer:1000,
+            Centimeter:0.01,
+            Mile:1609.344,
+            Foot:0.3048
+        };
+        result=value*factors[from]/factors[to];
+    }
+
+    if(type==="weight"){
+        const factors={
+            Kilogram:1,
+            Gram:0.001,
+            Pound:0.45359237
+        };
+        result=value*factors[from]/factors[to];
+    }
+
+    if(type==="temperature"){
+        let c=value;
+
+        if(from==="Fahrenheit") c=(value-32)*5/9;
+        if(from==="Kelvin") c=value-273.15;
+
+        result=c;
+
+        if(to==="Fahrenheit") result=c*9/5+32;
+        if(to==="Kelvin") result=c+273.15;
+    }
+
+    document.getElementById("result").textContent=
+    value+" "+from+" = "+Number(result.toFixed(6))+" "+to;
 }
 
 async function mergePDFs(){
-let files=Array.from(document.getElementById("pdfFiles").files);
-if(files.length<2){document.getElementById("result").innerText="Please select at least two PDF files.";return;}
-if(typeof PDFLib==="undefined"){document.getElementById("result").innerText="PDF library could not load. Check your internet connection.";return;}
-try{
-let merged=await PDFLib.PDFDocument.create();
-for(let file of files){
-let bytes=await file.arrayBuffer();
-let pdf=await PDFLib.PDFDocument.load(bytes);
-let pages=await merged.copyPages(pdf,pdf.getPageIndices());
-pages.forEach(page=>merged.addPage(page));
-}
-let output=await merged.save();
-let blob=new Blob([output],{type:"application/pdf"});
-let url=URL.createObjectURL(blob);
-document.getElementById("result").innerHTML="PDF files merged successfully.<br><a id="pdfDownload" download="merged.pdf">Download Merged PDF</a>";
-document.getElementById("pdfDownload").href=url;
-}catch(error){
-document.getElementById("result").innerText="Could not merge these PDFs. Check that the files are valid and not password-protected.";
-}
+    const files=document.getElementById("pdfFiles").files;
+
+    if(files.length<2){
+        alert("Please select at least two PDF files.");
+        return;
+    }
+
+    if(typeof PDFLib==="undefined"){
+        alert("PDF library could not load. Check your internet connection.");
+        return;
+    }
+
+    try{
+        const merged=await PDFLib.PDFDocument.create();
+
+        for(const file of files){
+            const bytes=await file.arrayBuffer();
+            const pdf=await PDFLib.PDFDocument.load(bytes);
+            const pages=await merged.copyPages(pdf,pdf.getPageIndices());
+            pages.forEach(page=>merged.addPage(page));
+        }
+
+        const output=await merged.save();
+        const blob=new Blob([output],{type:"application/pdf"});
+
+        showDownload(blob,"merged.pdf");
+
+    }catch(error){
+        alert("PDF merge failed. Please check your PDF files.");
+        console.error(error);
+    }
 }
 
 function resizeImage(){
-let file=document.getElementById("resizeFile").files[0];
-let width=Number(document.getElementById("resizeWidth").value);
-let height=Number(document.getElementById("resizeHeight").value);
-if(!file||!file.type.startsWith("image/")){
-document.getElementById("result").innerText="Please select an image.";return;
-}
-if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>10000||height>10000){
-document.getElementById("result").innerText="Enter valid width and height (1 to 10000 pixels).";return;
-}
-let reader=new FileReader();
-reader.onload=e=>{
-let img=new Image();
-img.onload=()=>{
-let canvas=document.createElement("canvas");
-canvas.width=width;canvas.height=height;
-canvas.getContext("2d").drawImage(img,0,0,width,height);
-canvas.toBlob(blob=>{
-if(!blob){document.getElementById("result").innerText="Could not resize this image.";return;}
-let url=URL.createObjectURL(blob);
-document.getElementById("result").innerHTML="Image resized successfully.<br><a id="resizedDownload" download="resized-image.png">Download Resized Image</a>";
-document.getElementById("resizedDownload").href=url;
-},"image/png");
-};
-img.onerror=()=>document.getElementById("result").innerText="Could not read this image.";
-img.src=e.target.result;
-};
-reader.readAsDataURL(file);
-}
-</script>
+    const file=document.getElementById("resizeFile").files[0];
+    const width=Number(document.getElementById("resizeWidth").value);
+    const height=Number(document.getElementById("resizeHeight").value);
 
-</body>
-</html>
+    if(!file){alert("Please select an image.");return;}
+    if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||height<1||width>10000||height>10000){
+        alert("Enter valid dimensions between 1 and 10000 pixels.");
+        return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=e=>{
+        const img=new Image();
+
+        img.onload=()=>{
+            const canvas=document.createElement("canvas");
+            canvas.width=width;
+            canvas.height=height;
+
+            canvas.getContext("2d").drawImag
